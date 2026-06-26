@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Mobile Cesium Observer</title>
+    <link href="https://cesium.com/downloads/cesiumjs/releases/1.119/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+    <link href="/styles.css" rel="stylesheet">
+  </head>
+  <body>
+    <main id="app">
+      <section id="viewer" aria-label="Cesium map"></section>
+
+      <header class="hud hud-top">
+        <div>
+          <strong id="positionText">No fix</strong>
+          <span id="speedText">0.0 m/s</span>
+        </div>
+        <button id="sensorButton" type="button">Start</button>
+      </header>
+
+      <nav class="hud hud-bottom" aria-label="Map controls">
+        <button data-camera-mode="slaved" type="button">Slaved</button>
+        <button data-camera-mode="elevated" type="button">Elevated</button>
+        <button data-camera-mode="free" type="button">Free</button>
+        <button id="createFeatureButton" type="button">Add</button>
+        <button id="optionsButton" type="button">Options</button>
+      </nav>
+
+      <aside id="optionsPanel" class="panel" hidden>
+        <h2>Options</h2>
+        <label>
+          <input id="sharePositionInput" type="checkbox" checked>
+          Share my live position
+        </label>
+        <label>
+          <input data-layer="observers" type="checkbox" checked>
+          Show observers
+        </label>
+        <label>
+          <input data-layer="buildings" type="checkbox" checked>
+          Show 3D buildings
+        </label>
+        <label>
+          <input data-layer="features" type="checkbox" checked>
+          Show features
+        </label>
+      </aside>
+
+      <aside id="selectionPanel" class="panel selection" hidden>
+        <h2 id="selectionName">Selection</h2>
+        <p id="selectionMeta"></p>
+        <label>
+          Notes
+          <textarea id="selectionNotes" rows="4"></textarea>
+        </label>
+        <button id="saveSelectionButton" type="button">Save</button>
+      </aside>
+    </main>
+
+    <script src="https://cesium.com/downloads/cesiumjs/releases/1.119/Build/Cesium/Cesium.js"></script>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
